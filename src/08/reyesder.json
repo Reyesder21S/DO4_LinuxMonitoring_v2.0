@@ -1,0 +1,179 @@
+{
+  "datasource": {
+    "type": "prometheus",
+    "uid": "eesx5zqwd00lca"
+  },
+  "fieldConfig": {
+    "defaults": {
+      "mappings": [],
+      "thresholds": {
+        "mode": "percentage",
+        "steps": [
+          {
+            "color": "green",
+            "value": null
+          },
+          {
+            "color": "red",
+            "value": 80
+          },
+          {
+            "color": "#EAB839",
+            "value": 90
+          },
+          {
+            "color": "#6ED0E0",
+            "value": 100
+          }
+        ]
+      },
+      "color": {
+        "mode": "thresholds"
+      },
+      "fieldMinMax": false
+    },
+    "overrides": [
+      {
+        "matcher": {
+          "id": "byName",
+          "options": "{instance=\"localhost:9101\"}"
+        },
+        "properties": [
+          {
+            "id": "displayName",
+            "value": "CPU"
+          }
+        ]
+      },
+      {
+        "matcher": {
+          "id": "byName",
+          "options": "{instance=\"localhost:9101\", job=\"node_exporter\"}"
+        },
+        "properties": [
+          {
+            "id": "displayName",
+            "value": "available RAM"
+          }
+        ]
+      },
+      {
+        "matcher": {
+          "id": "byName",
+          "options": "{device=\"/dev/mapper/ubuntu--vg-ubuntu--lv\", fstype=\"ext4\", instance=\"localhost:9101\", job=\"node_exporter\", mountpoint=\"/\"}"
+        },
+        "properties": [
+          {
+            "id": "displayName",
+            "value": "free space"
+          }
+        ]
+      },
+      {
+        "matcher": {
+          "id": "byName",
+          "options": "{device=\"sda\", instance=\"localhost:9101\", job=\"node_exporter\"}"
+        },
+        "properties": [
+          {
+            "id": "displayName",
+            "value": "number of I/O operations"
+          }
+        ]
+      }
+    ]
+  },
+  "gridPos": {
+    "h": 18,
+    "w": 22,
+    "x": 0,
+    "y": 0
+  },
+  "id": 1,
+  "options": {
+    "reduceOptions": {
+      "values": false,
+      "calcs": [
+        "lastNotNull"
+      ],
+      "fields": ""
+    },
+    "orientation": "auto",
+    "showThresholdLabels": false,
+    "showThresholdMarkers": true,
+    "sizing": "auto",
+    "minVizWidth": 75,
+    "minVizHeight": 75
+  },
+  "pluginVersion": "10.4.3",
+  "targets": [
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "eesx5zqwd00lca"
+      },
+      "editorMode": "code",
+      "exemplar": false,
+      "expr": "100 - (avg by (instance) (rate(node_cpu_seconds_total{mode=\"idle\"}[1m])) * 100)",
+      "format": "time_series",
+      "instant": false,
+      "interval": "",
+      "legendFormat": "__auto",
+      "range": true,
+      "refId": "A"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "eesx5zqwd00lca"
+      },
+      "editorMode": "code",
+      "expr": "node_memory_MemAvailable_bytes / (1024*1024)",
+      "hide": false,
+      "instant": false,
+      "legendFormat": "__auto",
+      "range": true,
+      "refId": "B"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "eesx5zqwd00lca"
+      },
+      "editorMode": "code",
+      "expr": "node_filesystem_avail_bytes{mountpoint=\"/\"} / (1024 * 1024 * 1024)",
+      "hide": false,
+      "instant": false,
+      "legendFormat": "__auto",
+      "range": true,
+      "refId": "C"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "eesx5zqwd00lca"
+      },
+      "editorMode": "code",
+      "expr": "rate(node_disk_read_bytes_total{device=\"sda\"}[1m])",
+      "hide": false,
+      "instant": false,
+      "legendFormat": "__auto",
+      "range": true,
+      "refId": "D"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "eesx5zqwd00lca"
+      },
+      "editorMode": "code",
+      "expr": "rate(node_disk_written_bytes_total{device=\"sda\"}[1m])",
+      "hide": false,
+      "instant": false,
+      "legendFormat": "__auto",
+      "range": true,
+      "refId": "E"
+    }
+  ],
+  "type": "gauge"
+}
